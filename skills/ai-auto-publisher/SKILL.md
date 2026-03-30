@@ -10,20 +10,22 @@ description: 多平台内容发布中间件。接收 Markdown 文章或视频，
 ## 架构定位
 
 ```
-Node Agent (Workflow 定时触发/生成文章)
-        │ MCP 工具调用
+Agent 层 (内容生成/格式适配/图片处理)
+        │ MCP 工具调用 / REST API
         ▼
-ai-auto-publisher (中间层平台)
-  ├── 接收文章 (MCP Server / REST API)
-  ├── 推送前处理 (格式转换/图片处理)
-  ├── 分发到各 Publisher (路由/并发/重试)
-  ├── 数据落库 (发布记录/进度/成败)
-  └── Dashboard 展示 (发布历史/统计)
+ai-auto-publisher (中间件 — 管发布，不管内容)
+  ├── 接收发布请求 (MCP Server / REST API)
+  ├── 内容指纹去重 (数据库级持久化)
+  ├── 路由分发 + 并发控制 + 重试策略
+  ├── 状态追踪 + 数据落库
+  └── 历史查询 + 失败重试
         │
         ├── 官方 API → 微信公众号、Twitter
         ├── Wechatsync Bridge → 知乎、掘金、CSDN 等 9+ 图文平台
         └── Playwright → 小红书、抖音、B站视频 等 6 个视频平台
 ```
+
+> **设计原则**（ADR-002）：格式适配、图片处理等 AI 擅长的事放 Agent 层；中间件只做透传、路由、追踪。
 
 ## 前置条件
 
