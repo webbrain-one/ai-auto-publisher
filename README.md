@@ -1,3 +1,5 @@
+
+
 # AI Auto Publisher
 
 > 一句话 Markdown 进，17 个平台出。AI 内容工作流的最后一公里。
@@ -18,6 +20,7 @@ AI Auto Publisher 是一个轻量级多平台发布中间件，接收 Markdown �
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env   # 编辑填入平台凭证
+playwright install chromium  # 安装 Playwright 浏览器（用于视频平台发布）
 python scripts/run.py --mode api
 ```
 
